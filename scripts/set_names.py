@@ -10,7 +10,7 @@ from fontTools.ttLib import TTFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VENDOR = 'KLXU'
 URL = 'https://github.com/klxuyfk/zen-kaku-stencil'
-COPYRIGHT = ('Copyright 2026 Kagami Aso (%s), Copyright 2022 The Zen Project Authors '
+COPYRIGHT = ('Copyright 2026 Kagami Aso (%s), Copyright 2022 The Zen Kaku Gothic Project Authors '
              '(https://github.com/googlefonts/zen-kakugothic)' % URL)
 DESCRIPTION = ('Zen Kaku Stencil is a stencil derivative of Zen Kaku Gothic New: every counter is bridged following '
                'Japanese stroke order, and every glyph is verified to dissolve into valid closed profiles in CAD.')

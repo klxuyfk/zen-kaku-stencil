@@ -1,4 +1,5 @@
-Copyright 2026 Kagami Aso (https://github.com/klxuyfk/zen-kaku-stencil), Copyright 2022 The Zen Project Authors (https://github.com/googlefonts/zen-kakugothic)
+Copyright 2026 Kagami Aso (https://github.com/klxuyfk/zen-kaku-stencil)
+Copyright 2022 The Zen Kaku Gothic Project Authors (https://github.com/googlefonts/zen-kakugothic)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

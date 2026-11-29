@@ -1,0 +1,68 @@
+FONTLOG for Zen Kaku Stencil
+============================
+
+This file provides detailed information on the Zen Kaku Stencil font software.
+This information should be distributed along with the Zen Kaku Stencil fonts
+and any derivative works.
+
+Basic Font Information
+----------------------
+Zen Kaku Stencil is a Japanese stencil typeface (Regular, 7,792 glyphs:
+6,682 kanji, kana, Latin, symbols). Every closed counter is kept attached
+by a bridge so the letters can be cut from sheet material (laser, waterjet,
+CNC, etching, 3D printing). Bridges follow stroke order: the stroke that
+ends against another stroke is stopped one bridge width short of it.
+
+It is a Modified Version of Zen Kaku Gothic New Regular (SIL OFL 1.1).
+Outside the cuts, outlines are those of Zen Kaku Gothic New, unchanged.
+
+Information for Contributors
+----------------------------
+The font is regenerated, not hand-edited: scripts/ rebuilds it from the
+parent font and the KanjiVG stroke data (see README, "Build and regenerate").
+Please report CAD systems in which a character fails to extrude via
+GitHub issues: https://github.com/klxuyfk/zen-kaku-stencil/issues
+
+Third-party data used during generation (not contained in the font):
+  KanjiVG stroke-order data, Copyright Ulrich Apel, CC BY-SA 3.0,
+  https://kanjivg.tagaini.net/ -- used only to classify bridge candidates
+  (stroke end / stroke start / mid-stroke).
+
+ChangeLog
+---------
+2026-11-29 (documentation only, fonts unchanged)
+- OFL.txt: the copyright notice of the Original Version now reads
+  "The Zen Kaku Gothic Project Authors", as in the OFL.txt of
+  Zen Kaku Gothic New, and the two notices are on separate lines.
+- README and scripts/set_names.py use the same name. The copyright string
+  inside the v1.100 font files still reads "The Zen Project Authors"; it is
+  corrected at the next font build.
+- Added this FONTLOG.
+
+2026-11-21 (v1.100)
+- New cut geometry: the ending stroke is cut square, one bridge width short
+  of the face of the stroke it meets; the met stroke is not carved
+  (v1.000 subtracted a rectangle at each joint, which could bite 0-30 units).
+- Bridge width in dense characters follows the glyph's own stroke width
+  (down to half the standard width).
+- Diagonal sweeps are no longer cut; bars and uprights are shortened instead.
+  Latin bowls are cut in the plain part of the ring.
+- A finishing pass removes new edges shorter than 12 units; the whole font
+  is audited for them.
+- Bold dropped pending rework (the v1.000 Bold remains in Release v1.000).
+
+2026-11-01 (v1.000)
+- First release: Regular and Bold.
+
+Acknowledgements
+----------------
+N: Yoshimichi Ohira
+D: Designer of Zen Kaku Gothic New (the Original Version)
+W: https://github.com/googlefonts/zen-kakugothic
+
+N: The Zen Kaku Gothic Project Authors
+D: Copyright holders of Zen Kaku Gothic New
+
+N: Kagami Aso
+D: Stencil derivative, generation pipeline and CAD verification
+W: https://github.com/klxuyfk/zen-kaku-stencil

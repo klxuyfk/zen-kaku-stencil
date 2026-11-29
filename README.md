@@ -124,7 +124,7 @@ python scripts/export_ufo.py             # sources/*.ufo を書き出す（gftoo
 
 ### 9. ライセンス
 
-- フォント: SIL Open Font License 1.1（`OFL.txt`）。Zen Kaku Gothic New（Copyright 2022 The Zen Project Authors、デザイン 大曲都市）の派生物で、同じライセンスで配布する。
+- フォント: SIL Open Font License 1.1（`OFL.txt`）。Zen Kaku Gothic New（Copyright 2022 The Zen Kaku Gothic Project Authors、デザイン 大曲都市）の派生物で、同じライセンスで配布する。
 - `scripts/` のコードも OFL の「Font Software」に含まれる。
 - ブリッジの位置を決めるために読む KanjiVG（Copyright Ulrich Apel、CC BY-SA 3.0）のデータは、フォントには含まれない。
 
@@ -235,6 +235,6 @@ python scripts/export_ufo.py             # write sources/*.ufo (for a gftools bu
 
 ### 9. License
 
-- Fonts: SIL Open Font License 1.1 (`OFL.txt`). Zen Kaku Stencil is a derivative of Zen Kaku Gothic New (Copyright 2022 The Zen Project Authors, designed by Yoshimichi Ohira) and is distributed under the same license.
+- Fonts: SIL Open Font License 1.1 (`OFL.txt`). Zen Kaku Stencil is a derivative of Zen Kaku Gothic New (Copyright 2022 The Zen Kaku Gothic Project Authors, designed by Yoshimichi Ohira) and is distributed under the same license.
 - The code in `scripts/` is part of the Font Software under the OFL.
 - The KanjiVG data (Copyright Ulrich Apel, CC BY-SA 3.0) read to place the bridges is not embedded in the fonts.
