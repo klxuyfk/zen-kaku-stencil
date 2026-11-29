@@ -45,7 +45,7 @@ ChangeLog
   (v1.000 subtracted a rectangle at each joint, which could bite 0-30 units).
 - Bridge width in dense characters follows the glyph's own stroke width
   (down to half the standard width).
-- Diagonal sweeps are no longer cut; bars and uprights are shortened instead.
+- Diagonal sweeps are avoided; where possible, bars and uprights are shortened instead.
   Latin bowls are cut in the plain part of the ring.
 - A finishing pass removes new edges shorter than 12 units; the whole font
   is audited for them.
