@@ -27,15 +27,15 @@ Regular ・ v1.100 ・ 7,792 glyphs（漢字 6,682、かな、ラテン、記号
 - 内側の形を幾何学的に等分してスリットを入れる方式では、同じ部首でも字ごとに切る位置が変わり、読むときに引っかかる。
 - フォントとして画面に表示できることと、CAD で「閉じた有効なプロファイル」になることは別の問題である。幅ゼロに近い針状の頂点、画どうしの髪の毛のような隙間、ブリッジの脇に残る薄片や数単位の段差は、CAD のスプライン近似で自己交差や開いた輪郭になるか、加工できない微小な辺として残る。
 
-Zen Kaku Stencil はこの 3 点を解決するために作った。Zen Kaku Gothic New（OFL）の Regular をもとに 7,792 グリフすべてにブリッジを入れ、SolidWorks で入力できる 7,734 文字を 1 字ずつ押し出して確認してある。
+Zen Kaku Stencil はこの 3 点を解決するために作った。Zen Kaku Gothic New（OFL）の Regular をもとに 7,792 グリフの閉じた部屋をすべてブリッジで外とつなぎ（極小の 23 か所は埋めた）、SolidWorks で入力できる 7,734 文字をすべて押し出して確認してある。
 
 ### 2. デザイン上の特徴
 
 - ブリッジは書き順で決める。ある画が別の画に突き当たって終わる場所で切り、終わる側の画を接合部の手前で止める。口の右の縦画は底の横画の手前で止まり、日の中央の横画は右の縦画に届かない。楷書で筆を止める形と同じなので、ブリッジが文字の一部として読める。
 - 優先順位は、終筆が通過する画に当たる場所 ＞ 終筆どうし ＞ 終筆と次の画の起筆 ＞ 起筆 ＞ 画の途中。画の途中で切るのは、他に手がない内側の部屋だけ。
 - 止める画は、その画に直交する面で切る。切り口は相手の画の面からブリッジの幅だけ離し、その間のインクをすべて除く。相手の画の面は削らない。隙間は長方形に見え、どこでも同じ幅になる。
-- 斜めの画（ノ・㇏）は切らない。部屋に接する横画か縦画を縮める。
-- 同じ部品には同じカット。品の三つの口、門の左右は同じ位置で切れる。
+- 斜めの画（ノ・㇏）はできるだけ切らず、部屋に接する横画か縦画を縮める。
+- 門の左右は同じ位置で切れる。ただし同じ部品でも、切る位置が揃うとは限らない（品の三つの口のうち、右下の口だけは左下の角で切れる）。
 - ラテン文字は縦の幹を残してボウル側を切る（B・D・P・R）。幹に滑らかに合流するボウル（a・b・d・g・p・q）と輪（O・o・0・6・8・9）は、輪の平らな部分の中央に直角の溝を 1 本入れる。かなの輪は、曲がった画を直線の画の手前で止める。
 - 込み入った字では、字ごとの画の太さに合わせてブリッジを細くする（画が細く描かれた字ほど細い。下限は標準の半分）。
 - 切り口以外の輪郭は Zen Kaku Gothic New のものをそのまま使う。
@@ -69,9 +69,10 @@ Zen Kaku Stencil はこの 3 点を解決するために作った。Zen Kaku Got
 | 項目 | 値 |
 | --- | --- |
 | ブリッジのある字 / ブリッジ数 | 5,436 / 17,103 |
-| 終筆で止めるもの / 起筆で止めるもの | 12,198 / 3,382（合わせて 91%） |
+| 終筆で止めるもの / 起筆で止めるもの | 12,037 / 3,382（合わせて 90%） |
+| 画を止めるが、書き順データで終筆・起筆と判定できないもの | 161 |
 | 画の途中の溝 | 1,369 |
-| 書き順によらず輪郭から置くもの | 154（記号、囲み数字など） |
+| 輪郭をたどって置く最後の手段 | 154（記号、囲み数字など） |
 
 ### 5. 現状の制限
 
@@ -79,7 +80,7 @@ Zen Kaku Stencil はこの 3 点を解決するために作った。Zen Kaku Got
 - 込み入った字では内側の部屋が小さく、ブリッジが細い。小さく切る場合は文字高さを大きく取る。
 - 極小の部屋を埋めた 18 字（堯 愛 編 翼 艢 蝙 贄 醤 鴆 鬮 鬯 騙 驚 蘒 鼇 ☝ ☞ ☟）は、その部分が元の字形より黒い。
 - 嗣 に 8 ユニットの段差が 1 か所残る。面に沿う溝の端に 40〜45° の角が 9 か所ある。
-- 書き順データのない字（記号、一部の互換漢字）は、輪郭の形だけで切る位置を決めている。
+- 書き順データのない字（記号、互換漢字、KanjiVG に収録のない漢字 323 字など）は、輪郭の形だけで切る位置を決めている。
 - 検証は SolidWorks 2026 で行った。他の CAD での輪郭検査は行っていない。
 
 ### 6. 使い方
@@ -117,7 +118,7 @@ python scripts/export_ufo.py             # sources/*.ufo を書き出す（gftoo
 
 - 切り込みの形を改めた。v1.000 は接合部に矩形を置いて減算していたため、相手の画に 0〜30 ユニット食い込み、斜めの接合では隙間の幅が場所によって変わっていた。v1.100 は、止める画を相手の画の面からブリッジの幅だけ手前で直角に切り、相手の画は削らない。
 - 込み入った字のブリッジ幅を、字ごとの画の太さに合わせるようにした。
-- 斜めの画を切らず、横画・縦画を縮めるようにした。ラテン文字のボウルは輪の平らな部分で切る。
+- 斜めの画をできるだけ切らず、横画・縦画を縮めるようにした。ラテン文字のボウルは輪の平らな部分で切る。
 - 切り込みが作る 12 ユニット未満の辺を除く仕上げを加え、全字を検査した。
 - Bold を外した。新しい規則を Bold にそのまま当てると、込み入った漢字で規則の通らない部屋と尖った角が残るため、Bold は今後の課題とした。v1.000 の Bold は [Release v1.000](https://github.com/klxuyfk/zen-kaku-stencil/releases/tag/v1.000) にあるが、切り込みの形は v1.100 の Regular と揃っていない。
 - 多くの字で切る位置が v1.000 から変わっている。
@@ -142,15 +143,15 @@ A Japanese stencil typeface with kanji runs into three problems when it meets CA
 - Counters slit geometrically put the cut in a different place in every character, even for the same radical, and the eye stumbles.
 - Rendering on screen and dissolving into a valid closed profile in CAD are different things. Near-zero-width needles, hairline gaps between strokes, slivers and steps of a few units beside a bridge become self-intersections or open contours after the CAD spline fit, or stay behind as edges too small to machine.
 
-Zen Kaku Stencil was built to remove all three. It is derived from the Regular of Zen Kaku Gothic New (OFL), every one of the 7,792 glyphs is bridged, and all 7,734 characters that SolidWorks can type were extruded one by one to confirm it.
+Zen Kaku Stencil was built to remove all three. It is derived from the Regular of Zen Kaku Gothic New (OFL), every closed counter in its 7,792 glyphs is bridged (the 23 tiniest are filled), and all 7,734 characters that SolidWorks can type were extruded to confirm it.
 
 ### 2. Design
 
 - Bridges follow stroke order. A bridge goes where a stroke ends against another stroke, and the ending stroke stops short of the joint: the right vertical of 口 stops above the bottom bar, the middle bar of 日 does not reach the right vertical. This is how a brush stops in kaisho writing, so the bridge reads as part of the letterform.
 - Priority: stroke end against a through stroke > end against end > end against the next stroke's start > stroke start > mid-stroke. A mid-stroke cut is used only for inner counters that allow nothing else.
 - The ending stroke is cut square to its own axis. The cut face sits one bridge width from the face of the stroke it meets, all ink in between is removed, and the met stroke is never carved. The gap reads as a rectangle of constant width.
-- Diagonal sweeps (ノ, ㇏) are not cut; the bar or upright bordering the counter is shortened instead.
-- Same component, same cut: the three 口 of 品, both halves of 門.
+- Diagonal sweeps (ノ, ㇏) are avoided; where possible, the bar or upright bordering the counter is shortened instead.
+- Both halves of 門 are cut in the same place. The same component is not always cut the same way, though: of the three 口 of 品, only the lower-right one is cut at its bottom-left corner.
 - Latin letters keep their stems and are cut on the bowl side (B, D, P, R). Bowls that flow smoothly into a stem (a, b, d, g, p, q) and rings (O, o, 0, 6, 8, 9) get one square slot in the middle of the plain part of the ring. Kana loops end the curved stroke short of the straight one.
 - In dense characters the bridge narrows with the stroke width the glyph is actually drawn with, down to half the standard width.
 - Outside the cuts the outlines are those of Zen Kaku Gothic New, untouched.
@@ -180,9 +181,10 @@ Zen Kaku Stencil was built to remove all three. It is derived from the Regular o
 | Item | Value |
 | --- | --- |
 | Glyphs with bridges / bridges | 5,436 / 17,103 |
-| Stroke-end cuts / stroke-start cuts | 12,198 / 3,382 (91% together) |
+| Stroke-end cuts / stroke-start cuts | 12,037 / 3,382 (90% together) |
+| Cuts that stop a stroke but that the stroke data cannot classify as an end or a start | 161 |
 | Mid-stroke slots | 1,369 |
-| Placed from the outline alone, without stroke order | 154 (symbols, enclosed numerals, …) |
+| Last-resort cuts placed by tracing the outline | 154 (symbols, enclosed numerals, …) |
 
 ### 5. Current limitations
 
@@ -190,7 +192,7 @@ Zen Kaku Stencil was built to remove all three. It is derived from the Regular o
 - Dense characters have small counters and therefore narrow bridges. Use a larger cap height when cutting them small.
 - The 18 characters with filled counters (堯 愛 編 翼 艢 蝙 贄 醤 鴆 鬮 鬯 騙 驚 蘒 鼇 ☝ ☞ ☟) are blacker there than the parent typeface.
 - One 8-unit step remains in 嗣, and nine corners of 40 to 45 degrees remain at the ends of slots that run along a face.
-- Characters without stroke data (symbols, some compatibility ideographs) are cut by the shape of the outline alone.
+- Characters without stroke data (symbols, compatibility ideographs, 323 kanji that KanjiVG does not cover, …) are cut by the shape of the outline alone.
 - Verified in SolidWorks 2026; other CAD systems were not tested.
 
 ### 6. Usage
@@ -228,7 +230,7 @@ python scripts/export_ufo.py             # write sources/*.ufo (for a gftools bu
 
 - New cut geometry. v1.000 subtracted a rectangle at each joint, which bit 0 to 30 units into the met stroke and left gaps of varying width at oblique joints. v1.100 cuts the ending stroke square, one bridge width short of the met stroke's face, and leaves the met stroke whole.
 - Bridge width in dense characters now follows the stroke width of the glyph.
-- Diagonal sweeps are no longer cut; bars and uprights are shortened instead. Latin bowls are cut in the plain part of the ring.
+- Diagonal sweeps are avoided; where possible, bars and uprights are shortened instead. Latin bowls are cut in the plain part of the ring.
 - A finishing pass removes new edges shorter than 12 units, and the whole font is audited for them.
 - Bold was dropped. Applied to Bold as they are, the new rules leave counters they cannot open and sharp corners in dense kanji, so Bold is future work. The Bold of v1.000 remains available in [Release v1.000](https://github.com/klxuyfk/zen-kaku-stencil/releases/tag/v1.000), with the old cut geometry.
 - Many characters are cut in a different place than in v1.000.
