@@ -125,7 +125,7 @@ python scripts/export_ufo.py             # sources/*.ufo を書き出す（gftoo
 
 ### 9. ライセンス
 
-- フォント: SIL Open Font License 1.1（`OFL.txt`）。Zen Kaku Gothic New（Copyright 2022 The Zen Kaku Gothic Project Authors、デザイン 大曲都市）の派生物で、同じライセンスで配布する。
+- フォント: SIL Open Font License 1.1（`OFL.txt`）。Zen Kaku Gothic New（Copyright 2022 The Zen Kaku Gothic Project Authors、デザイン Yoshimichi Ohira）の派生物で、同じライセンスで配布する。
 - `scripts/` のコードも OFL の「Font Software」に含まれる。
 - ブリッジの位置を決めるために読む KanjiVG（Copyright Ulrich Apel、CC BY-SA 3.0）のデータは、フォントには含まれない。
 
