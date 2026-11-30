@@ -31,11 +31,11 @@ Zen Kaku Stencil はこの 3 点を解決するために作った。Zen Kaku Got
 
 ### 2. デザイン上の特徴
 
-- ブリッジは書き順で決める。ある画が別の画に突き当たって終わる場所で切り、終わる側の画を接合部の手前で止める。口の右の縦画は底の横画の手前で止まり、日の中央の横画は右の縦画に届かない。楷書で筆を止める形と同じなので、ブリッジが文字の一部として読める。
-- 優先順位は、終筆が通過する画に当たる場所 ＞ 終筆どうし ＞ 終筆と次の画の起筆 ＞ 起筆 ＞ 画の途中。画の途中で切るのは、他に手がない内側の部屋だけ。
+- ブリッジはできるだけ画の端に置く。KanjiVG の画のデータをグリフに合わせ、部屋の角ごとに、そこで終わる画があるかを判定する。ある画が別の画に突き当たって終わる場所で切り、終わる側の画を接合部の手前で止める。口の右の縦画は底の横画の手前で止まり、日の中央の横画は右の縦画に届かない。
+- 優先順位は、終筆が通過する画に当たる場所 ＞ 終筆どうし ＞ 終筆と次の画の起筆 ＞ 起筆 ＞ 画の途中。画の途中で切るのは、他に手がない内側の部屋だけ。終筆を起筆より先に選ぶのは、楷書で筆を止める形に寄せるための見た目の選択である。
 - 止める画は、その画に直交する面で切る。切り口は相手の画の面からブリッジの幅だけ離し、その間のインクをすべて除く。相手の画の面は削らない。隙間は長方形に見え、どこでも同じ幅になる。
 - 斜めの画（ノ・㇏）はできるだけ切らず、部屋に接する横画か縦画を縮める。
-- 門の左右は同じ位置で切れる。ただし同じ部品でも、切る位置が揃うとは限らない（品の三つの口のうち、右下の口だけは左下の角で切れる）。
+- 門の左右は同じ位置で切れる。日・目・田のように部屋が積み重なる部品では、どこで画が終わるか（画の区切り）が分かることで、字が違っても同じ角で切られることが多くなる。この揃い方を生んでいるのは画の区切りの情報で、画の向き（どちらの端が終筆か）や終筆を優先する費用ではない。部屋が 1 つの部品や、貫く画で格子になる部品（車・里など）には当てはまらず、同じ部品でも切る位置が揃うとは限らない（品の三つの口のうち、右下の口だけは左下の角で切れる）。
 - ラテン文字は縦の幹を残してボウル側を切る（B・D・P・R）。幹に滑らかに合流するボウル（a・b・d・g・p・q）と輪（O・o・0・6・8・9）は、輪の平らな部分の中央に直角の溝を 1 本入れる。かなの輪は、曲がった画を直線の画の手前で止める。
 - 込み入った字では、字ごとの画の太さに合わせてブリッジを細くする（画が細く描かれた字ほど細い。下限は標準の半分）。
 - 切り口以外の輪郭は Zen Kaku Gothic New のものをそのまま使う。
@@ -60,17 +60,17 @@ Zen Kaku Stencil はこの 3 点を解決するために作った。Zen Kaku Got
 
 ### 4. 技術的な特徴
 
-- 完全に自動で再現できる。元フォントと公開されている書き順データ（KanjiVG）から、`scripts/` のパイプラインで再生成できる。手作業で直した字はない。
+- 完全に自動で再現できる。元フォントと公開されている KanjiVG の画のデータから、`scripts/` のパイプラインで再生成できる。手作業で直した字はない。
 - 切り込みは部屋の輪郭の角から作る。輪郭の折れ（T 字の接合、画の合流）ごとに「どちらの画を止めるか」の候補を立て、相手の画の面を輪郭から直接測って切り口の位置を決める。
-- 書き順データは分類に使う。KanjiVG の画をグリフの枠に合わせ、各候補が終筆・起筆・画の途中のどれに当たるかを判定して費用を付ける。切り口の形の計算には使わない。
-- 無駄なカットがない。候補を書き順の費用で評価し、最小全域木で選ぶので、内側の部屋 1 つにつきブリッジ 1 本になる。
+- 画のデータは候補の分類と順位付けに使う。KanjiVG の画をグリフの枠に合わせ、各候補が画の端（終筆・起筆）か画の途中か、終わる画が相手の画のどこに当たるかを判定して費用を付ける。ほかに、払いを切らずに済ませる判定には画の種類を、同じ画の上の切り込みどうしだけに間隔を取る規則にはどの画の上の切り込みかを、費用の小さな調整（費用が近い候補の順、交差でどちらの画を切るか）には画の番号（書き順）を使う。切り口の形の計算には使わない。
+- 無駄なカットがない。候補をこの費用で評価し、最小全域木で選ぶので、内側の部屋 1 つにつきブリッジ 1 本になる。
 - CAD 整合の検査と整形規則を持つ。浮き島、自己交差、輪郭どうしの接触、微小セグメント、針状頂点を検査し（`scripts/lint.py`）、切り込みが作った短い辺と鋭い先端を全字で数える（`scripts/audit_font.py`）。
 
 | 項目 | 値 |
 | --- | --- |
 | ブリッジのある字 / ブリッジ数 | 5,436 / 17,103 |
 | 終筆で止めるもの / 起筆で止めるもの | 12,037 / 3,382（合わせて 90%） |
-| 画を止めるが、書き順データで終筆・起筆と判定できないもの | 161 |
+| 画を止めるが、画のデータで終筆・起筆と判定できないもの | 161 |
 | 画の途中の溝 | 1,369 |
 | 輪郭をたどって置く最後の手段 | 154（記号、囲み数字など） |
 
@@ -80,7 +80,7 @@ Zen Kaku Stencil はこの 3 点を解決するために作った。Zen Kaku Got
 - 込み入った字では内側の部屋が小さく、ブリッジが細い。小さく切る場合は文字高さを大きく取る。
 - 極小の部屋を埋めた 18 字（堯 愛 編 翼 艢 蝙 贄 醤 鴆 鬮 鬯 騙 驚 蘒 鼇 ☝ ☞ ☟）は、その部分が元の字形より黒い。
 - 嗣 に 8 ユニットの段差が 1 か所残る。面に沿う溝の端に 40〜45° の角が 9 か所ある。
-- 書き順データのない字（記号、互換漢字、KanjiVG に収録のない漢字 323 字など）は、輪郭の形だけで切る位置を決めている。
+- 画のデータのない字（記号、互換漢字、KanjiVG に収録のない漢字 323 字など）は、輪郭の形だけで切る位置を決めている。
 - 検証は SolidWorks 2026 で行った。他の CAD での輪郭検査は行っていない。
 
 ### 6. 使い方
@@ -91,7 +91,7 @@ Zen Kaku Stencil はこの 3 点を解決するために作った。Zen Kaku Got
 
 ### 7. ビルドと再生成
 
-ブリッジ幅などを変える場合は、元フォントと書き順データを取得して生成し直す。
+ブリッジ幅などを変える場合は、元フォントと KanjiVG の画のデータを取得して生成し直す。
 
 ```
 pip install -r requirements.txt
@@ -147,11 +147,11 @@ Zen Kaku Stencil was built to remove all three. It is derived from the Regular o
 
 ### 2. Design
 
-- Bridges follow stroke order. A bridge goes where a stroke ends against another stroke, and the ending stroke stops short of the joint: the right vertical of 口 stops above the bottom bar, the middle bar of 日 does not reach the right vertical. This is how a brush stops in kaisho writing, so the bridge reads as part of the letterform.
-- Priority: stroke end against a through stroke > end against end > end against the next stroke's start > stroke start > mid-stroke. A mid-stroke cut is used only for inner counters that allow nothing else.
+- Bridges go at stroke ends where possible. KanjiVG stroke data is fitted to each glyph and tells, at each corner of a counter, whether a stroke ends there. A bridge goes where a stroke ends against another stroke, and the ending stroke stops short of the joint: the right vertical of 口 stops above the bottom bar, the middle bar of 日 does not reach the right vertical.
+- Priority: stroke end against a through stroke > end against end > end against the next stroke's start > stroke start > mid-stroke. A mid-stroke cut is used only for inner counters that allow nothing else. Preferring the end of a stroke to its start is a visual choice, after the way a brush stops in kaisho writing.
 - The ending stroke is cut square to its own axis. The cut face sits one bridge width from the face of the stroke it meets, all ink in between is removed, and the met stroke is never carved. The gap reads as a rectangle of constant width.
 - Diagonal sweeps (ノ, ㇏) are avoided; where possible, the bar or upright bordering the counter is shortened instead.
-- Both halves of 門 are cut in the same place. The same component is not always cut the same way, though: of the three 口 of 品, only the lower-right one is cut at its bottom-left corner.
+- Both halves of 門 are cut in the same place. In components whose counters are stacked, such as 日, 目 and 田, knowing where strokes end (the stroke segmentation) makes the same component more often cut at the same corners across characters. This comes from the segmentation, not from stroke direction (which end is the end) or from the cost that prefers ends. It does not hold for components with a single counter or for grids crossed by a through stroke (車, 里, …), and the same component is not always cut the same way: of the three 口 of 品, only the lower-right one is cut at its bottom-left corner.
 - Latin letters keep their stems and are cut on the bowl side (B, D, P, R). Bowls that flow smoothly into a stem (a, b, d, g, p, q) and rings (O, o, 0, 6, 8, 9) get one square slot in the middle of the plain part of the ring. Kana loops end the curved stroke short of the straight one.
 - In dense characters the bridge narrows with the stroke width the glyph is actually drawn with, down to half the standard width.
 - Outside the cuts the outlines are those of Zen Kaku Gothic New, untouched.
@@ -174,8 +174,8 @@ Zen Kaku Stencil was built to remove all three. It is derived from the Regular o
 
 - Fully automatic and reproducible. The font regenerates from the parent font and the public KanjiVG stroke data with the pipeline in `scripts/`. No glyph was edited by hand.
 - Cuts are built from the corners of the counter outline. Every bend of the outline (a T joint, two strokes merging) yields candidates for which stroke to stop; the face of the met stroke is measured from the outline itself and fixes where the cut goes.
-- Stroke data classifies, geometry decides. KanjiVG strokes are fitted to each glyph and tell whether a candidate is a stroke end, a stroke start or mid-stroke, which sets its cost. They are not used to compute the shape of the cut.
-- No superfluous cuts. Candidates are scored by the stroke-order cost and selected as a minimum spanning tree: one bridge per counter.
+- Stroke data labels and ranks, geometry decides. KanjiVG strokes are fitted to each glyph and tell whether a candidate cuts at a stroke end (end or start) or mid-stroke, and where the ending stroke meets the other, which sets its cost. They also give the stroke type, used to avoid cutting sweeps; which stroke a cut lies on, used to keep cuts on the same stroke apart; and the stroke number (stroke order), used only for small adjustments of the cost (the order of near-equal candidates, which stroke to cut at a crossing). The strokes are not used to compute the shape of the cut.
+- No superfluous cuts. Candidates are scored by this cost and selected as a minimum spanning tree: one bridge per counter.
 - CAD-conformance checks and cleanup rules. Islands, self-intersections, touching contours, micro segments and needle vertices are checked (`scripts/lint.py`); short new edges and sharp tips made by the cuts are counted over the whole font (`scripts/audit_font.py`).
 
 | Item | Value |

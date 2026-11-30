@@ -10,8 +10,9 @@ Basic Font Information
 Zen Kaku Stencil is a Japanese stencil typeface (Regular, 7,792 glyphs:
 6,682 kanji, kana, Latin, symbols). Every closed counter is kept attached
 by a bridge so the letters can be cut from sheet material (laser, waterjet,
-CNC, etching, 3D printing). Bridges follow stroke order: the stroke that
-ends against another stroke is stopped one bridge width short of it.
+CNC, etching, 3D printing). Bridges are placed at stroke ends where
+possible: KanjiVG stroke data tells where a stroke ends against another
+stroke, and that stroke is stopped one bridge width short of it.
 
 It is a Modified Version of Zen Kaku Gothic New Regular (SIL OFL 1.1).
 Outside the cuts, outlines are those of Zen Kaku Gothic New, unchanged.
@@ -24,12 +25,20 @@ Please report CAD systems in which a character fails to extrude via
 GitHub issues: https://github.com/klxuyfk/zen-kaku-stencil/issues
 
 Third-party data used during generation (not contained in the font):
-  KanjiVG stroke-order data, Copyright Ulrich Apel, CC BY-SA 3.0,
-  https://kanjivg.tagaini.net/ -- used only to classify bridge candidates
-  (stroke end / stroke start / mid-stroke).
+  KanjiVG stroke data, Copyright Ulrich Apel, CC BY-SA 3.0,
+  https://kanjivg.tagaini.net/ -- used only to label and rank bridge
+  candidates (stroke end / stroke start / mid-stroke, stroke type, which
+  stroke a cut lies on, stroke number for small tie-breaks), not to shape
+  the cuts.
 
 ChangeLog
 ---------
+2026-11-30 (documentation only, fonts unchanged)
+- README and FONTLOG describe what the KanjiVG stroke data is used for
+  (finding where strokes end) instead of saying that bridges follow
+  stroke order. Consistent cuts in stacked components come from knowing
+  where strokes end, not from stroke direction or from preferring ends.
+
 2026-11-29 (documentation only, fonts unchanged)
 - OFL.txt: the copyright notice of the Original Version now reads
   "The Zen Kaku Gothic Project Authors", as in the OFL.txt of
