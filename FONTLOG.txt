@@ -38,6 +38,10 @@ ChangeLog
   (finding where strokes end) instead of saying that bridges follow
   stroke order. Consistent cuts in stacked components come from knowing
   where strokes end, not from stroke direction or from preferring ends.
+- scripts/set_names.py: the font description says that counters are
+  bridged at stroke ends where possible (the tiniest filled) instead of
+  "following Japanese stroke order". The description inside the v1.100
+  font files is corrected at the next font build.
 
 2026-11-29 (documentation only, fonts unchanged)
 - OFL.txt: the copyright notice of the Original Version now reads

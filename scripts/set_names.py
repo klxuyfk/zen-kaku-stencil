@@ -12,8 +12,9 @@ VENDOR = 'KLXU'
 URL = 'https://github.com/klxuyfk/zen-kaku-stencil'
 COPYRIGHT = ('Copyright 2026 Kagami Aso (%s), Copyright 2022 The Zen Kaku Gothic Project Authors '
              '(https://github.com/googlefonts/zen-kakugothic)' % URL)
-DESCRIPTION = ('Zen Kaku Stencil is a stencil derivative of Zen Kaku Gothic New: every counter is bridged following '
-               'Japanese stroke order, and every glyph is verified to dissolve into valid closed profiles in CAD.')
+DESCRIPTION = ('Zen Kaku Stencil is a stencil derivative of Zen Kaku Gothic New: every counter is bridged, at '
+               'stroke ends where possible (the tiniest are filled), and every glyph is verified to dissolve into '
+               'valid closed profiles in CAD.')
 LICENSE = ('This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available '
            'with a FAQ at: https://scripts.sil.org/OFL')
 
